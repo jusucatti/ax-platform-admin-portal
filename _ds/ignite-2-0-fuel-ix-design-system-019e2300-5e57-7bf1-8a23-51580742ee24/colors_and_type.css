@@ -1,0 +1,294 @@
+/* ===================================================================
+   Ignite 2.0 / Fuel iX — Foundations
+   Colors, type, spacing, radii, shadows
+   ===================================================================
+   Source of truth: Figma "Ignite 2.0" + TELUS brand color guide.
+   Two type stacks are in play:
+     · HN for TELUS  — brand voice, used in titles/marketing
+     · Inter         — UI workhorse for product surfaces
+   Both are mapped to semantic tokens below.
+   =================================================================== */
+
+@font-face {
+  font-family: "HN for TELUS";
+  src: url("./fonts/HNforTELUS.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HN for TELUS";
+  src: url("./fonts/HNforTELUS-Md.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HN for TELUS";
+  src: url("./fonts/HNforTELUS-Bd.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* -----------------------------------------------------------------
+     PRIMARY BRAND COLORS
+     ----------------------------------------------------------------- */
+  --telus-purple:        #4B286D;   /* primary brand */
+  --telus-green:         #66CC00;   /* secondary brand / Fuel iX accent */
+  --accessible-green:    #2B8000;   /* AA on white — buttons, links only */
+
+  /* -----------------------------------------------------------------
+     NEUTRAL / GREY RAMP
+     ----------------------------------------------------------------- */
+  --black:              #000000;
+  --thunder-grey:       #2C2E30;   /* primary-inverse surface */
+  --space-grey:         #343435;
+  --charcoal-grey:      #414547;
+  --granite-grey:       #5E6568;
+  --shuttle-grey:       #707479;   /* secondary text */
+  --mystic-grey:        #E3E6E8;   /* borders / disabled */
+  --dove-grey:          #F0F0F5;   /* hover surface */
+  --athens-grey:        #F4F4F7;   /* secondary surface */
+  --smoke-grey:         #F5F5F5;
+  --alabaster-grey:     #FAFAFA;   /* primary surface */
+  --white:              #FFFFFF;
+
+  /* -----------------------------------------------------------------
+     PURPLE RAMP
+     ----------------------------------------------------------------- */
+  --purple-darkest:     #1B1126;   /* deep purple */
+  --purple-dark:        #371E4F;
+  --purple-medium:      #613889;   /* eminence */
+  --purple-light:       #7C53A5;   /* deluge — primary-hover */
+  --purple-lighter:     #D8CBE5;
+  --purple-lightest:    #F2EFF4;
+
+  /* -----------------------------------------------------------------
+     GREEN RAMP
+     ----------------------------------------------------------------- */
+  --green-dark:         #163E06;   /* dark fern */
+  --green-medium:       #1F5C09;   /* san felix */
+  --green-light:        #BFE797;   /* yellow green */
+  --green-lighter:      #E3F6D1;   /* tusk */
+  --green-lightest:     #F4F9F2;   /* panache */
+
+  /* -----------------------------------------------------------------
+     ACCENT RAMPS
+     ----------------------------------------------------------------- */
+  --magenta-dark:       #A1105F;
+  --magenta-medium:     #E53293;
+  --magenta-light:      #F7B3D8;
+  --magenta-lighter:    #FFE5F3;
+  --magenta-lightest:   #FFF7FB;
+
+  --red-dark:           #560C0C;
+  --red-medium:         #C12335;
+  --red-light:          #E12339;
+  --red-lighter:        #F29FA8;
+  --red-lightest:       #FFF6F8;
+
+  --amber-dark:         #B4872C;
+  --amber-medium:       #FACA69;
+  --amber-lightest:     #FFF4DD;
+
+  /* -----------------------------------------------------------------
+     FEEDBACK
+     ----------------------------------------------------------------- */
+  --feedback-danger:    #C12335;
+  --feedback-warning:   #4485E7;    /* per system spec — blue informational */
+  --feedback-success:   #11C32E;
+
+  /* -----------------------------------------------------------------
+     SEMANTIC — LIGHT MODE (default)
+     Direct map of the $token names from the Figma color doc.
+     ----------------------------------------------------------------- */
+
+  /* text */
+  --text-default:         var(--black);
+  --text-default-inverse: var(--mystic-grey);
+  --text-secondary:       var(--shuttle-grey);
+  --text-disabled:        #A7ACB1;
+  --text-button:          var(--black);
+  --text-primary:         #4B286D;   /* TELUS purple for primary text accents */
+
+  /* icons */
+  --icon-default:         var(--black);
+  --icon-primary:         var(--purple-light);
+  --icon-secondary:       var(--shuttle-grey);
+  --icon-disabled:        #A7ACB1;
+
+  /* button */
+  --button-primary:           #4B286D;
+  --button-primary-hover:     var(--purple-light);
+  --button-secondary:         rgba(255,255,255,0);
+  --button-secondary-border:  var(--mystic-grey);
+  --button-secondary-hover:   var(--dove-grey);
+  --button-disabled:          var(--mystic-grey);
+  --button-default:           var(--athens-grey);
+
+  /* surface */
+  --surface-page:             var(--white);
+  --surface-primary:          var(--alabaster-grey);
+  --surface-primary-inverse:  var(--thunder-grey);
+  --surface-secondary:        var(--athens-grey);
+  --surface-border:           var(--mystic-grey);
+  --surface-hover:            var(--dove-grey);
+  --surface-light-primary:    var(--purple-lightest);
+  --surface-light-secondary:  var(--green-lightest);
+  --surface-feedback-danger:  #FAEDEF;
+  --surface-feedback-warning: #F0F5FD;
+  --surface-feedback-success: #ECFAEE;
+
+  /* -----------------------------------------------------------------
+     TYPE STACKS
+     ----------------------------------------------------------------- */
+  --font-brand:   "HN for TELUS", "Helvetica Neue", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  --font-ui:      "Inter", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    "Fira Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* -----------------------------------------------------------------
+     TYPE SCALE
+     Ignite 2.0 favors a tight, low-noise ramp.
+     Two weights (Regular 400 / Medium 500); Bold 700 used sparingly
+     for marketing & brand.
+     ----------------------------------------------------------------- */
+  --fs-display:   180px;  /* cover hero (HN for TELUS Bold) */
+  --fs-h1:        36px;   /* page title */
+  --fs-h2:        24px;   /* section title */
+  --fs-h3:        20px;   /* card title */
+  --fs-h4:        16px;   /* group title */
+  --fs-body-lg:   16px;
+  --fs-body:      14px;   /* default UI text */
+  --fs-body-sm:   12px;
+  --fs-caption:   10px;
+
+  --lh-tight:     1;
+  --lh-snug:      1.25;
+  --lh-base:      1.4;
+  --lh-relaxed:   1.6;
+
+  /* -----------------------------------------------------------------
+     BORDER RADIUS  (Ignite scale — radius is height-driven)
+     XS   4px  — tiny buttons / chips
+     S    6px  — buttons (default)
+     M    8px  — form controls
+     L   12px  — panels / cards
+     XL  20px  — outer containers
+     XXL 64px  — emphasis blocks
+     Full      — avatars/round buttons (icon only)
+     ----------------------------------------------------------------- */
+  --radius-xs:    4px;
+  --radius-sm:    6px;
+  --radius-md:    8px;
+  --radius-lg:    12px;
+  --radius-xl:    20px;
+  --radius-2xl:   40px;
+  --radius-3xl:   64px;
+  --radius-full:  9999px;
+
+  /* -----------------------------------------------------------------
+     SHADOWS  (3-step minimalist scale, ShadCN-aligned)
+     ----------------------------------------------------------------- */
+  --shadow-sm:    0 1px 2px 0 rgba(0,0,0,0.05);
+  --shadow-md:    0 4px 6px -1px rgba(0,0,0,0.10), 0 2px 4px -2px rgba(0,0,0,0.06);
+  --shadow-xl:    0 20px 25px -5px rgba(0,0,0,0.10), 0 10px 10px -5px rgba(0,0,0,0.04);
+
+  /* -----------------------------------------------------------------
+     SPACING  (0 → 384px scale)
+     ----------------------------------------------------------------- */
+  --sp-0:    0;
+  --sp-1:    2px;
+  --sp-2:    4px;
+  --sp-3:    8px;
+  --sp-4:    12px;
+  --sp-5:    16px;
+  --sp-6:    20px;
+  --sp-7:    24px;
+  --sp-8:    32px;
+  --sp-9:    40px;
+  --sp-10:   48px;
+  --sp-11:   64px;
+  --sp-12:   80px;
+  --sp-13:   96px;
+  --sp-14:   128px;
+
+  /* -----------------------------------------------------------------
+     BORDERS  / LINE-WEIGHTS
+     ----------------------------------------------------------------- */
+  --border-hairline:  0.5px solid var(--surface-border);
+  --border-thin:      1px solid var(--surface-border);
+  --border-strong:    1px solid var(--charcoal-grey);
+}
+
+/* =====================================================================
+   SEMANTIC TYPOGRAPHY UTILITIES
+   ===================================================================== */
+
+.t-display {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+}
+.t-h1 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: 48px;
+  color: var(--text-default);
+}
+.t-h2 {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--fs-h2);
+  line-height: 32px;
+  letter-spacing: -0.4px;
+  color: var(--text-default);
+}
+.t-h3 {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-h3);
+  line-height: 28px;
+  color: var(--text-default);
+}
+.t-h4 {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-h4);
+  line-height: 24px;
+  color: var(--text-default);
+}
+.t-body {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: var(--fs-body);
+  line-height: 20px;
+  color: var(--text-default);
+}
+.t-body-sm {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: var(--fs-body-sm);
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+.t-caption {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-caption);
+  line-height: 1;
+  color: var(--text-secondary);
+}
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body-sm);
+}
+.t-brand {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}

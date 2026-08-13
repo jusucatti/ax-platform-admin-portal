@@ -1,0 +1,172 @@
+/* ===========================================================
+   Ignite components — tiny utility set
+   Buttons, inputs, badges, cards.
+   Built from Figma source. Pair with colors_and_type.css.
+   =========================================================== */
+
+/* ===== Buttons ============================================ */
+.btn {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--purple-light);
+  outline-offset: 2px;
+}
+
+/* sizes — height-driven, per Ignite radius rules */
+.btn--xs { font-size: 12px; padding: 2px 8px;  border-radius: var(--radius-xs); }
+.btn--sm { font-size: 13px; padding: 4px 10px; border-radius: var(--radius-sm); }
+.btn--md { font-size: 14px; padding: 6px 12px; border-radius: var(--radius-md); }
+.btn--lg { font-size: 14px; padding: 9px 14px; border-radius: var(--radius-md); }
+.btn--xl { font-size: 16px; padding: 12px 18px; border-radius: var(--radius-md); }
+
+/* primary */
+.btn--primary {
+  background: var(--button-primary);
+  color: var(--white);
+  border-color: var(--purple-dark);
+  box-shadow: var(--shadow-sm);
+}
+.btn--primary:hover  { background: var(--button-primary-hover); }
+.btn--primary:active { background: var(--purple-medium); }
+.btn--primary[disabled] {
+  background: var(--button-disabled); color: var(--text-disabled);
+  border-color: var(--button-disabled); box-shadow: none; cursor: not-allowed;
+}
+
+/* secondary */
+.btn--secondary {
+  background: var(--white);
+  color: var(--text-default);
+  border-color: var(--button-secondary-border);
+  box-shadow: var(--shadow-sm);
+}
+.btn--secondary:hover  { background: var(--button-secondary-hover); }
+.btn--secondary:active { background: var(--mystic-grey); }
+.btn--secondary[disabled] { color: var(--text-disabled); cursor: not-allowed; box-shadow: none; }
+
+/* ghost */
+.btn--ghost {
+  background: transparent;
+  color: var(--text-default);
+  border-color: transparent;
+}
+.btn--ghost:hover  { background: var(--surface-hover); }
+.btn--ghost:active { background: var(--mystic-grey); }
+.btn--ghost[disabled] { color: var(--text-disabled); cursor: not-allowed; }
+
+/* danger */
+.btn--danger {
+  background: var(--feedback-danger);
+  color: var(--white);
+  border-color: var(--red-dark);
+  box-shadow: var(--shadow-sm);
+}
+.btn--danger:hover { background: var(--red-light); }
+
+/* icon-only square */
+.btn--icon { padding: 6px; width: 32px; height: 32px; }
+.btn--round { border-radius: var(--radius-full); }
+
+/* ===== Input ============================================== */
+.input {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--text-default);
+  background: var(--white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  height: 36px;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+.input::placeholder { color: var(--text-secondary); }
+.input:hover { border-color: var(--shuttle-grey); }
+.input:focus { border-color: var(--purple-light); box-shadow: 0 0 0 3px rgba(124,83,165,.18); }
+.input[disabled] { background: var(--athens-grey); color: var(--text-disabled); cursor: not-allowed; }
+.input--error { border-color: var(--feedback-danger); }
+.input--error:focus { box-shadow: 0 0 0 3px rgba(193,35,53,.16); }
+
+.label-text {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-default);
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* ===== Badge / Tag ======================================== */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--font-ui);
+  font-size: 11px; font-weight: 500; line-height: 1;
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  background: var(--athens-grey);
+  color: var(--text-default);
+  border: 1px solid var(--surface-border);
+}
+.badge--purple  { background: var(--purple-lightest); color: var(--purple-medium); border-color: var(--purple-lighter); }
+.badge--green   { background: var(--green-lightest);  color: var(--green-medium);  border-color: var(--green-light); }
+.badge--magenta { background: var(--magenta-lightest); color: var(--magenta-dark);  border-color: var(--magenta-light); }
+.badge--red     { background: var(--red-lightest);    color: var(--feedback-danger); border-color: var(--red-lighter); }
+.badge--amber   { background: var(--amber-lightest);  color: var(--amber-dark); border-color: var(--amber-medium); }
+.badge--success { background: var(--surface-feedback-success); color: var(--green-medium); border-color: #BFEBC8; }
+
+/* ===== Card =============================================== */
+.card {
+  background: var(--white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.card__header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--surface-border);
+  font-weight: 500; font-size: 14px;
+}
+.card__body { padding: 16px; font-size: 14px; color: var(--text-default); }
+.card__footer {
+  padding: 8px 12px;
+  border-top: 1px solid var(--surface-border);
+  display: flex; justify-content: flex-end; gap: 8px;
+}
+
+/* ===== Switch ============================================= */
+.switch {
+  position: relative; display: inline-block; width: 36px; height: 20px;
+}
+.switch input { display: none; }
+.switch__track {
+  position: absolute; inset: 0; background: var(--mystic-grey);
+  border-radius: var(--radius-full); transition: background .15s ease;
+}
+.switch__thumb {
+  position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+  background: var(--white); border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  transition: transform .15s ease;
+}
+.switch input:checked + .switch__track { background: var(--telus-purple); }
+.switch input:checked + .switch__track + .switch__thumb { transform: translateX(16px); }
